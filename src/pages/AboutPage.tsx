@@ -61,7 +61,7 @@ export function AboutPage() {
               key={tab.id}
               type="button"
               onClick={() => setFilterGroup(tab.id)}
-              className={`px-4 py-2 rounded-xl text-xs font-extrabold border-2 transition-colors cursor-pointer ${
+              className={`text-left px-4 py-2 rounded-xl text-xs font-extrabold border-2 transition-colors cursor-pointer ${
                 filterGroup === tab.id
                   ? 'bg-[#1E2A78] text-[#FFE600] border-[#111111] shadow-[2px_2px_0_#111111]'
                   : 'bg-white text-[#111111] border-[#111111]/25 hover:bg-[#FDE68A]'
@@ -76,7 +76,7 @@ export function AboutPage() {
       {/* 1. Profil Acara dan Ringkasan Acara */}
       {show('profil') && (
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-7 rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-5">
+          <div className="lg:col-span-7 rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-5">
             <div className="text-xs font-mono font-extrabold text-[#6B4CE6]">
               01. PROFIL &amp; RINGKASAN ACARA
             </div>
@@ -126,7 +126,7 @@ export function AboutPage() {
 
       {/* 2. Latar Belakang dan Tujuan Acara */}
       {show('profil') && (
-        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-6">
+        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-6">
           <div className="text-xs font-mono font-extrabold text-[#6B4CE6]">
             02. LATAR BELAKANG, TUJUAN &amp; MANFAAT ACARA
           </div>
@@ -207,7 +207,7 @@ export function AboutPage() {
 
       {/* 4. Konsep Festival dan Lima Zona Festival */}
       {show('profil') && (
-        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-5">
+        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-5">
           <div className="text-xs font-mono font-extrabold text-[#6B4CE6]">
             04. KONSEP FESTIVAL &amp; LIMA ZONA UTAMA
           </div>
@@ -230,7 +230,7 @@ export function AboutPage() {
 
       {/* 5. Kategori Penyewa dan Harga Menu Terjangkau */}
       {show('program') && (
-        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-5">
+        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-5">
           <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#6B4CE6]">
             <Store className="w-4 h-4" />
             <span>05. KATEGORI PENYEWA (TENANT) &amp; KEBIJAKAN HARGA TERJANGKAU</span>
@@ -258,7 +258,7 @@ export function AboutPage() {
 
       {/* 6. Kategori Tiket dan Informasi Pendaftaran */}
       {show('program') && (
-        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-5">
+        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#6B4CE6]">
               <Ticket className="w-4 h-4" />
@@ -289,7 +289,7 @@ export function AboutPage() {
       {/* 7 & 8. Program Acara Tiga Hari & Rincian Acara */}
       {show('program') && (
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-8 rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-5">
+          <div className="lg:col-span-8 rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-5">
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs font-mono font-extrabold text-[#6B4CE6]">
                 07. PROGRAM ACARA TIGA HARI
@@ -321,7 +321,7 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#1E2A78] to-[#2B3990] text-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-4">
+          <div className="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#1E2A78] to-[#2B3990] text-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-4">
             <div className="text-xs font-mono font-extrabold text-[#FFE600]">08. RINCIAN ACARA</div>
             <h3 className="font-display font-bold text-xl text-white">
               Ketentuan &amp; Alur Pengunjung
@@ -349,7 +349,7 @@ export function AboutPage() {
 
       {/* 9. Informasi Pemain dan Hiburan */}
       {show('program') && (
-        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-5">
+        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-5">
           <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#6B4CE6]">
             <Mic2 className="w-4 h-4" />
             <span>09. INFORMASI PEMAIN, PERFORMER &amp; HIBURAN (DATA CONTOH)</span>
@@ -391,7 +391,7 @@ export function AboutPage() {
 
       {/* 10. Informasi Sponsor dan Kemitraan */}
       {show('operasional') && (
-        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-5">
+        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-5">
           <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#6B4CE6]">
             <Award className="w-4 h-4" />
             <span>10. INFORMASI SPONSOR &amp; KEMITRAAN (FULL SLOT)</span>
@@ -423,7 +423,7 @@ export function AboutPage() {
       {/* 11. Fasilitas Acara dan Informasi Operasional */}
       {show('operasional') && (
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-4">
+          <div className="lg:col-span-7 rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-4">
             <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#6B4CE6]">
               <Building2 className="w-4 h-4" />
               <span>11A. FASILITAS ACARA DI URBAN FOREST CIPETE</span>
@@ -439,7 +439,7 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl bg-[#FDE68A]/50 border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-4">
+          <div className="lg:col-span-5 rounded-2xl bg-[#FDE68A]/50 border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-4">
             <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#1E2A78]">
               <ClipboardCheck className="w-4 h-4 text-[#6B4CE6]" />
               <span>11B. INFORMASI &amp; SOP OPERASIONAL</span>
@@ -458,7 +458,7 @@ export function AboutPage() {
 
       {/* 12. Indikator Keberhasilan Acara */}
       {show('evaluasi') && (
-        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 space-y-5">
+        <section className="rounded-2xl bg-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 space-y-5">
           <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#6B4CE6]">
             <TrendingUp className="w-4 h-4" />
             <span>12. INDIKATOR KEBERHASILAN ACARA (KEY PERFORMANCE INDICATORS)</span>
@@ -488,7 +488,7 @@ export function AboutPage() {
 
       {/* 13. Strategi Promosi Acara */}
       {show('evaluasi') && (
-        <section className="rounded-2xl bg-gradient-to-br from-[#1E2A78] to-[#2B3990] text-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-7 sm:p-9 space-y-6">
+        <section className="rounded-2xl bg-gradient-to-br from-[#1E2A78] to-[#2B3990] text-white border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5 sm:p-7 sm:p-9 space-y-6">
           <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#FFE600]">
             <Megaphone className="w-4 h-4" />
             <span>13. STRATEGI PROMOSI &amp; KOMUNIKASI ACARA</span>

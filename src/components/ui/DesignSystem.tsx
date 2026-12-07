@@ -1,5 +1,5 @@
 import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from 'lucide-react';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 export type SurfaceTone = 'white' | 'navy' | 'canary' | 'sky' | 'lime' | 'pink' | 'lavender';
 
@@ -95,7 +95,7 @@ export function FestivalButton({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-extrabold whitespace-nowrap transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-55 disabled:pointer-events-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B4CE6] ${BUTTON_VARIANT_MAP[variant]} ${BUTTON_SIZE_MAP[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl font-extrabold whitespace-normal sm:whitespace-nowrap text-center transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-55 disabled:pointer-events-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B4CE6] ${BUTTON_VARIANT_MAP[variant]} ${BUTTON_SIZE_MAP[size]} ${fullWidth ? 'w-full' : ''} ${className}`}
       {...rest}
     >
       {children}
@@ -274,19 +274,28 @@ export function ModalDialog({
   maxWidth?: string;
   children: React.ReactNode;
 }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-dialog-title"
-      className="fixed inset-0 z-50 bg-[#111111]/70 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#111111]/70 flex items-center justify-center p-3 sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
       <div
-        className={`w-full ${maxWidth} rounded-2xl bg-white border-2 border-[#111111] shadow-[6px_6px_0_#111111] p-6 sm:p-7 space-y-5 max-h-[88vh] overflow-y-auto`}
+        className={`w-full ${maxWidth} rounded-2xl bg-white border-2 border-[#111111] shadow-[6px_6px_0_#111111] p-5 sm:p-7 space-y-5 max-h-[90vh] overflow-y-auto`}
       >
         <div className="flex items-start justify-between gap-4 border-b-2 border-[#111111]/15 pb-3.5">
           <div>

@@ -607,7 +607,7 @@ export function AdminDashboardPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Sidebar Navigation */}
-        <aside className="lg:col-span-3 rounded-2xl bg-white border-2 border-[#111111] shadow-[4px_4px_0_#111111] p-3 flex lg:flex-col gap-1 overflow-x-auto">
+        <aside className="lg:col-span-3 rounded-2xl bg-white border-2 border-[#111111] shadow-[4px_4px_0_#111111] p-3 flex lg:flex-col gap-1.5 overflow-x-auto">
           {navItems.map((item) => (
             <button
               key={item.id}
@@ -616,7 +616,7 @@ export function AdminDashboardPage() {
                 setActionError(null);
                 setActiveTab(item.id);
               }}
-              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
+              className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeTab === item.id
                   ? 'bg-[#1E2A78] text-[#FFE600] border-2 border-[#111111]'
                   : 'text-[#111111] hover:bg-[#FDE68A]'
@@ -2100,15 +2100,15 @@ export function AdminDashboardPage() {
                 ) : (
                   <div className="divide-y divide-[#111111]/15 border-2 border-[#111111] rounded-xl overflow-hidden">
                     {bundle.news.map((n) => (
-                      <div key={n.id} className="p-3 flex items-center justify-between gap-3 text-xs">
-                        <div>
+                      <div key={n.id} className="p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div className="min-w-0">
                           <span className="font-bold text-[#1E2A78]">{n.title}</span>
                           <span className="text-[#111111]/70 ml-2">
                             {n.category} · {n.published_at} ·{' '}
                             {n.is_published ? 'Terbit' : 'Draf'}
                           </span>
                         </div>
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 shrink-0">
                           <button
                             type="button"
                             onClick={() => setNewsForm({ ...n })}
@@ -2309,8 +2309,8 @@ export function AdminDashboardPage() {
                 ) : (
                   <div className="divide-y divide-[#111111]/15 border-2 border-[#111111] rounded-xl overflow-hidden">
                     {bundle.gallery.map((g) => (
-                      <div key={g.id} className="p-3 flex items-center justify-between gap-3 text-xs">
-                        <div className="flex items-center gap-3">
+                      <div key={g.id} className="p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                        <div className="flex items-center gap-3 min-w-0">
                           <div className="w-12 h-10 rounded-lg overflow-hidden border border-[#111111] shrink-0 bg-[#FDE68A]/40">
                             <SafeImage
                               src={g.image_url}
@@ -2318,14 +2318,14 @@ export function AdminDashboardPage() {
                               className="w-full h-full object-cover"
                             />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <span className="font-bold text-[#1E2A78]">{g.title}</span>
                             <div className="text-[#111111]/70">
                               {g.category} · {g.taken_date}
                             </div>
                           </div>
                         </div>
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-3 shrink-0">
                           <button
                             type="button"
                             onClick={() => setGalleryForm({ ...g })}
@@ -2527,15 +2527,15 @@ export function AdminDashboardPage() {
 
               <div className="divide-y divide-[#111111]/15 border-2 border-[#111111] rounded-xl overflow-hidden">
                 {bundle.sponsors.map((s) => (
-                  <div key={s.id} className="p-3 flex items-center justify-between gap-3 text-xs">
-                    <div>
+                  <div key={s.id} className="p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="min-w-0">
                       <span className="font-bold text-[#1E2A78]">{s.name}</span>
                       <span className="text-[#6B4CE6] font-bold ml-2">{s.tier}</span>
                       <span className="ml-2 inline-block px-2 py-0.5 rounded bg-[#A3E635] border border-[#111111] font-extrabold text-[10px] text-[#111111]">
                         {s.is_sample ? 'Slot Terbuka' : 'Full Slot'}
                       </span>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 shrink-0">
                       <button
                         type="button"
                         onClick={() => setSponsorForm({ ...s })}

@@ -151,8 +151,8 @@ export function RegistrationPage() {
             Sampai Jumpa di {bundle.settings.event_name}!
           </h1>
 
-          <div className="rounded-2xl bg-[#FDE68A]/50 border-2 border-[#111111] p-6 space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-[#111111]/15 pb-3">
+          <div className="rounded-2xl bg-[#FDE68A]/50 border-2 border-[#111111] p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#111111]/15 pb-3">
               <span className="text-xs font-extrabold uppercase tracking-wider text-[#111111]/75">
                 Kode Tiket Digital
               </span>

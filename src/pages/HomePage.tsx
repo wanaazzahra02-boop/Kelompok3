@@ -56,22 +56,24 @@ export function HomePage() {
                 <div className="space-y-5">
                   <CountdownTimer />
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <FestivalButton
                       variant="primary"
                       size="lg"
                       onClick={() => navigate('/registration')}
+                      className="w-full sm:w-auto"
                     >
-                      <Ticket className="w-4 h-4" />
+                      <Ticket className="w-4 h-4 shrink-0" />
                       <span>Daftar Peserta Sekarang</span>
                     </FestivalButton>
                     <FestivalButton
                       variant="secondary"
                       size="lg"
                       onClick={() => navigate('/food-beverage')}
+                      className="w-full sm:w-auto"
                     >
                       <span>Cari Menu &lt; {formatRupiah(plan.affordable_price_cap)}</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </FestivalButton>
                   </div>
                 </div>
@@ -97,7 +99,7 @@ export function HomePage() {
             </div>
 
             {/* 4-Column KPI Strip Below Hero Split */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8">
               {[
                 {
                   icon: Calendar,
@@ -126,18 +128,18 @@ export function HomePage() {
               ].map((kpi) => (
                 <div
                   key={kpi.label}
-                  className="rounded-2xl bg-white border-2 border-[#111111] shadow-[4px_4px_0_#111111] p-4 sm:p-5 flex items-start gap-3.5"
+                  className="rounded-2xl bg-white border-2 border-[#111111] shadow-[4px_4px_0_#111111] p-3.5 sm:p-5 flex items-start gap-2.5 sm:gap-3.5 min-w-0"
                 >
                   <div
-                    className={`w-10 h-10 rounded-xl ${kpi.accent} border-2 border-[#111111] text-[#111111] flex items-center justify-center shrink-0`}
+                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl ${kpi.accent} border-2 border-[#111111] text-[#111111] flex items-center justify-center shrink-0`}
                   >
-                    <kpi.icon className="w-5 h-5" />
+                    <kpi.icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
-                    <div className="font-display font-extrabold text-xl sm:text-2xl text-[#1E2A78] tabular-nums">
+                  <div className="min-w-0">
+                    <div className="font-display font-extrabold text-lg sm:text-2xl text-[#1E2A78] tabular-nums leading-tight">
                       {kpi.value}
                     </div>
-                    <div className="text-xs text-[#111111]/80 font-medium mt-0.5">{kpi.label}</div>
+                    <div className="text-[11px] sm:text-xs text-[#111111]/80 font-medium mt-0.5 leading-snug">{kpi.label}</div>
                   </div>
                 </div>
               ))}
@@ -241,15 +243,15 @@ export function HomePage() {
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-3">
+                  <div className="flex items-start sm:items-center justify-between gap-2 mb-4">
+                    <div className="flex items-center gap-3 min-w-0">
                       <ZoneIconSticker index={idx} />
-                      <div>
-                        <h3 className="font-display font-extrabold text-xl text-[#1E2A78]">{zone.name}</h3>
+                      <div className="min-w-0">
+                        <h3 className="font-display font-extrabold text-lg sm:text-xl text-[#1E2A78]">{zone.name}</h3>
                         <p className="text-xs font-bold text-[#6B4CE6]">{zone.subtitle}</p>
                       </div>
                     </div>
-                    <span className="font-mono text-xs font-bold text-[#1E2A78] bg-[#56CCF2]/30 px-2 py-0.5 rounded border border-[#111111]">
+                    <span className="font-mono text-[11px] sm:text-xs font-bold text-[#1E2A78] bg-[#56CCF2]/30 px-2 py-0.5 rounded border border-[#111111] shrink-0">
                       {zone.code}
                     </span>
                   </div>
@@ -334,14 +336,14 @@ export function HomePage() {
                       </h3>
                       <p className="text-xs font-medium text-[#111111]/75 mt-1">{tenant?.name || 'Tenant UMKM'}</p>
                     </div>
-                    <div className="flex items-center justify-between pt-3 border-t border-[#111111]/15">
+                    <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#111111]/15">
                       <span className="font-mono font-extrabold text-base text-[#111111] bg-[#A3E635] px-2.5 py-1 rounded-lg border border-[#111111] tabular-nums">
                         {formatRupiah(product.price)}
                       </span>
                       <button
                         type="button"
                         onClick={() => navigate('/food-beverage')}
-                        className="text-xs font-extrabold text-[#1E2A78] hover:text-[#FF5CA8] cursor-pointer"
+                        className="px-3 py-2 rounded-lg text-xs font-extrabold text-[#1E2A78] hover:text-[#FF5CA8] hover:bg-[#FDE68A]/50 cursor-pointer"
                       >
                         Pilih &amp; Vote →
                       </button>

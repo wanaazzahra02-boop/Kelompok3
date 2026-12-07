@@ -1,5 +1,5 @@
 import { Calendar, Newspaper, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SafeImage } from '../components/SafeImage';
 import { PageHeader } from '../components/ui/DesignSystem';
 import { useFestival } from '../context/FestivalContext';
@@ -12,6 +12,18 @@ export function GalleryNewsPage() {
   const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
   const [galleryCategory, setGalleryCategory] = useState('Semua');
+
+  useEffect(() => {
+    if (!selectedNews && !selectedPhoto) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedNews(null);
+        setSelectedPhoto(null);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [selectedNews, selectedPhoto]);
 
   const publishedNews = news.filter((n) => n.is_published);
   const galleryCategories = ['Semua', ...Array.from(new Set(gallery.map((g) => g.category)))];
@@ -73,7 +85,7 @@ export function GalleryNewsPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedNews(item)}
-                  className="text-left text-xs font-extrabold text-[#FF5CA8] hover:text-[#6B4CE6] hover:underline cursor-pointer"
+                  className="inline-flex items-center min-h-[36px] py-1 text-left text-xs font-extrabold text-[#FF5CA8] hover:text-[#6B4CE6] hover:underline cursor-pointer w-fit"
                 >
                   Baca Selengkapnya →
                 </button>
@@ -151,15 +163,18 @@ export function GalleryNewsPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="news-modal-title"
-          className="fixed inset-0 z-50 bg-[#111111]/65 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#111111]/65 flex items-center justify-center p-3 sm:p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedNews(null);
+          }}
         >
-          <div className="w-full max-w-xl rounded-2xl bg-white border-2 border-[#111111] shadow-[6px_6px_0_#111111] p-6 sm:p-8 space-y-4 max-h-[85vh] overflow-y-auto">
+          <div className="w-full max-w-xl rounded-2xl bg-white border-2 border-[#111111] shadow-[6px_6px_0_#111111] p-5 sm:p-8 space-y-4 max-h-[88vh] overflow-y-auto">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-extrabold text-[#6B4CE6]">
                   {selectedNews.category} · {selectedNews.published_at}
                 </p>
-                <h2 id="news-modal-title" className="font-display font-extrabold text-2xl text-[#1E2A78] mt-1">
+                <h2 id="news-modal-title" className="font-display font-extrabold text-xl sm:text-2xl text-[#1E2A78] mt-1">
                   {selectedNews.title}
                 </h2>
               </div>
@@ -167,7 +182,7 @@ export function GalleryNewsPage() {
                 type="button"
                 aria-label="Tutup artikel"
                 onClick={() => setSelectedNews(null)}
-                className="p-2 rounded-xl hover:bg-[#FDE68A] text-[#111111] cursor-pointer"
+                className="p-2 rounded-xl hover:bg-[#FDE68A] text-[#111111] cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -186,9 +201,12 @@ export function GalleryNewsPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="photo-modal-title"
-          className="fixed inset-0 z-50 bg-[#111111]/80 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#111111]/80 flex items-center justify-center p-3 sm:p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedPhoto(null);
+          }}
         >
-          <div className="w-full max-w-2xl rounded-2xl bg-white overflow-hidden border-2 border-[#111111] shadow-[6px_6px_0_#111111]">
+          <div className="w-full max-w-2xl rounded-2xl bg-white overflow-hidden border-2 border-[#111111] shadow-[6px_6px_0_#111111] max-h-[90vh] overflow-y-auto">
             <div className="aspect-[16/10] bg-[#FDE68A] border-b-2 border-[#111111]">
               <SafeImage
                 src={selectedPhoto.image_url}
@@ -210,7 +228,7 @@ export function GalleryNewsPage() {
                 type="button"
                 aria-label="Tutup pratinjau foto"
                 onClick={() => setSelectedPhoto(null)}
-                className="p-2 rounded-xl hover:bg-[#FDE68A] text-[#111111] cursor-pointer"
+                className="p-2 rounded-xl hover:bg-[#FDE68A] text-[#111111] cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>

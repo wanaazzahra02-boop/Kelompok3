@@ -174,9 +174,9 @@ export function FoodBeveragePage() {
         </div>
 
         <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#F7D046] to-[#FDE68A] border-2 border-[#111111] shadow-[5px_5px_0_#111111] p-5">
-          <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h2 className="font-display font-extrabold text-base text-[#111111] flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-[#1E2A78]" />
+              <Trophy className="w-4 h-4 text-[#1E2A78] shrink-0" />
               <span>Klasemen Sementara Makanan Favorit</span>
             </h2>
             <span className="text-xs font-extrabold text-[#1E2A78]">1 suara terverifikasi</span>
@@ -192,8 +192,8 @@ export function FoodBeveragePage() {
                   key={item.product.id}
                   className="flex items-center justify-between gap-3 text-sm bg-white rounded-xl px-3.5 py-2.5 border-2 border-[#111111]"
                 >
-                  <div className="min-w-0">
-                    <span className="font-mono font-extrabold text-[#6B4CE6] mr-2">#{idx + 1}</span>
+                  <div className="min-w-0 flex items-center gap-2">
+                    <span className="font-mono font-extrabold text-[#6B4CE6] shrink-0">#{idx + 1}</span>
                     <span className="font-bold text-[#111111] truncate">{item.product.name}</span>
                   </div>
                   <span className="font-mono font-extrabold text-xs text-[#1E2A78] bg-[#A3E635] px-2 py-0.5 rounded border border-[#111111] tabular-nums shrink-0">
@@ -227,30 +227,30 @@ export function FoodBeveragePage() {
           </div>
 
           {/* Toggle Menu vs Direktori Tenant */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-[#FDE68A]/50 border-2 border-[#111111] w-fit shrink-0">
+          <div className="grid grid-cols-2 sm:flex items-center gap-1 p-1 rounded-xl bg-[#FDE68A]/50 border-2 border-[#111111] w-full sm:w-fit shrink-0">
             <button
               type="button"
               onClick={() => setViewMode('menu')}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-extrabold whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap cursor-pointer ${
                 viewMode === 'menu'
                   ? 'bg-[#1E2A78] text-[#FFE600]'
                   : 'text-[#111111] hover:bg-white/70'
               }`}
             >
-              <UtensilsCrossed className="w-3.5 h-3.5" />
-              <span>Daftar Menu ({filteredProducts.length})</span>
+              <UtensilsCrossed className="w-3.5 h-3.5 shrink-0" />
+              <span>Menu ({filteredProducts.length})</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode('tenants')}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-extrabold whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-extrabold whitespace-nowrap cursor-pointer ${
                 viewMode === 'tenants'
                   ? 'bg-[#1E2A78] text-[#FFE600]'
                   : 'text-[#111111] hover:bg-white/70'
               }`}
             >
-              <Store className="w-3.5 h-3.5" />
-              <span>Direktori Tenant ({filteredTenants.length})</span>
+              <Store className="w-3.5 h-3.5 shrink-0" />
+              <span>Tenant ({filteredTenants.length})</span>
             </button>
           </div>
         </div>
@@ -278,7 +278,7 @@ export function FoodBeveragePage() {
 
           {/* Highlight Filter < Rp20.000 */}
           {viewMode === 'menu' && (
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter harga">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto" role="group" aria-label="Filter harga">
               <button
                 type="button"
                 onClick={() => setPriceRange(priceRange === 'under20' ? 'all' : 'under20')}
@@ -294,7 +294,7 @@ export function FoodBeveragePage() {
                 aria-label="Rentang harga lainnya"
                 value={priceRange}
                 onChange={(e) => setPriceRange(e.target.value as PriceRangeFilter)}
-                className="px-3 py-2 rounded-xl text-xs font-bold bg-white border-2 border-[#111111]/25 text-[#111111]"
+                className="w-full sm:w-auto px-3 py-2 rounded-xl text-xs font-bold bg-white border-2 border-[#111111]/25 text-[#111111]"
               >
                 <option value="all">Semua Harga</option>
                 <option value="under15">Di bawah Rp15.000</option>
@@ -309,7 +309,7 @@ export function FoodBeveragePage() {
             aria-label="Filter zona"
             value={zone}
             onChange={(e) => setZone(e.target.value as 'Semua' | FestivalZone)}
-            className="px-3 py-2 rounded-xl text-xs font-bold bg-white border-2 border-[#111111]/25 text-[#111111]"
+            className="w-full sm:w-auto px-3 py-2 rounded-xl text-xs font-bold bg-white border-2 border-[#111111]/25 text-[#111111]"
           >
             <option value="Semua">Semua Zona</option>
             <option value="Foodie Market">Foodie Market</option>

@@ -58,16 +58,16 @@ export function CountdownTimer() {
       <p className="text-xs font-extrabold uppercase tracking-wider text-white/95 mb-2">
         Hitung Mundur Pembukaan · 16 Juli 2027 · 10.00 WIB
       </p>
-      <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
+      <div className="grid grid-cols-4 gap-2 sm:gap-3">
         {units.map((unit) => (
           <div
             key={unit.label}
-            className="rounded-xl bg-[#1E2A78] text-white border-2 border-[#111111] shadow-[3px_3px_0_#111111] px-2.5 py-2.5 text-center"
+            className="rounded-xl bg-[#1E2A78] text-white border-2 border-[#111111] shadow-[3px_3px_0_#111111] px-1.5 sm:px-2.5 py-2 sm:py-2.5 text-center"
           >
-            <div className="font-mono font-extrabold text-2xl sm:text-3xl tabular-nums text-[#FFE600]">
+            <div className="font-mono font-extrabold text-xl sm:text-3xl tabular-nums text-[#FFE600]">
               {unit.value}
             </div>
-            <div className="text-[11px] font-bold text-white/90 mt-0.5 uppercase tracking-wide">
+            <div className="text-[10px] sm:text-[11px] font-bold text-white/90 mt-0.5 uppercase tracking-wide">
               {unit.label}
             </div>
           </div>
