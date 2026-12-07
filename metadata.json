@@ -1,0 +1,6 @@
+{
+  "name": "MaMiMuRia Fest 2027",
+  "description": "Platform acara resmi MaMiMuRia Fest 2027 — Festival Kuliner Nasional Makan Minum Murah Meriah di Urban Forest Cipete, Jakarta, Indonesia (16–18 Juli 2027).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
