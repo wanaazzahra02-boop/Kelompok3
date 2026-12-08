@@ -303,6 +303,23 @@ export function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredProducts.map((product) => {
               const tenant = tenantMap.get(product.tenant_id);
+              const originMap: Record<string, string> = {
+                'p-1': 'Makanan Khas Jawa Barat',
+                'Nasi Bakar Ayam Kemangi + Sambal': 'Makanan Khas Jawa Barat',
+                'p-2': 'Makanan Khas Surabaya',
+                'Paket Ayam Penyet Sambal Korek': 'Makanan Khas Surabaya',
+                'p-3': 'Makanan Khas Jawa Tengah',
+                'Mie Goreng Tek-Tek Pedas Spesial': 'Makanan Khas Jawa Tengah',
+                'p-4': 'Makanan Khas Madura',
+                'Sate Ayam Bumbu Kacang (10 Tusuk)': 'Makanan Khas Madura',
+                'p-5': 'Minuman khas Jawa Barat',
+                'Es Cendol Gula Aren Tradisional': 'Minuman khas Jawa Barat',
+                'p-6': 'Mangga Asli Indramayu',
+                'Jus Mangga Gedong Segar Cipete': 'Mangga Asli Indramayu',
+              };
+              const highlightSub =
+                originMap[product.id] || originMap[product.name] || tenant?.name || 'Tenant UMKM';
+
               return (
                 <article
                   key={product.id}
@@ -334,7 +351,7 @@ export function HomePage() {
                       <h3 className="font-display font-extrabold text-lg text-[#1E2A78] leading-snug">
                         {product.name}
                       </h3>
-                      <p className="text-xs font-medium text-[#111111]/75 mt-1">{tenant?.name || 'Tenant UMKM'}</p>
+                      <p className="text-xs font-medium text-[#111111]/75 mt-1">{highlightSub}</p>
                     </div>
                     <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#111111]/15">
                       <span className="font-mono font-extrabold text-base text-[#111111] bg-[#A3E635] px-2.5 py-1 rounded-lg border border-[#111111] tabular-nums">
